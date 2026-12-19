@@ -34,6 +34,15 @@ const services: { icon: ReactNode; title: string; description: string; ask: stri
   },
 ];
 
+/** Espaçamento por posição: 2 colunas no tablet, 4 no computador, com a linha entre elas. */
+const cellClass = (i: number) =>
+  [
+    "flex flex-col border-b border-on-field-rule/50 py-7 lg:border-b-0 lg:py-9",
+    i % 2 === 0 ? "sm:pr-6" : "sm:border-l sm:pl-6",
+    i === 0 ? "lg:pl-0" : "lg:border-l lg:pl-6",
+    i === services.length - 1 ? "lg:pr-0" : "lg:pr-6",
+  ].join(" ");
+
 export default function Services() {
   return (
     <section id="servicos" className="campo filete-cima filete-baixo scroll-mt-16 py-16 md:py-24">
@@ -43,11 +52,8 @@ export default function Services() {
         </h2>
 
         <ul className="mt-10 grid border-t border-on-field-rule sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
-          {services.map((service) => (
-            <li
-              key={service.title}
-              className="border-b border-on-field-rule/50 py-7 sm:px-6 sm:odd:pl-0 sm:even:border-l lg:border-b-0 lg:border-l lg:py-9 lg:first:border-l-0 lg:first:pl-0 lg:even:pl-6 lg:last:pr-0"
-            >
+          {services.map((service, i) => (
+            <li key={service.title} className={cellClass(i)}>
               <div className="flex items-center gap-4 sm:block">
                 <div className="flex text-gold sm:mb-5">{service.icon}</div>
                 <h3 className="text-xl font-semibold text-on-field">{service.title}</h3>
@@ -59,7 +65,7 @@ export default function Services() {
                 href={quoteLink(service.ask)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-gold underline-offset-4 hover:underline"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-gold underline-offset-4 hover:underline sm:mt-auto sm:pt-4"
               >
                 Pedir orçamento
                 <ArrowRight size={18} aria-hidden="true" />
