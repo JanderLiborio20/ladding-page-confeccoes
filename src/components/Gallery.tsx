@@ -25,28 +25,37 @@ const works = [
 
 export default function Gallery() {
   return (
-    <section id="galeria" className="bg-gray-50 py-20">
-      <div className="mx-auto max-w-7xl px-6">
-        <h2 className="mb-12 text-center text-3xl font-bold text-brand-red sm:text-4xl">
+    <section id="galeria" className="scroll-mt-16 bg-paper py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <h2 className="text-3xl font-semibold text-ink sm:text-4xl md:text-5xl">
           Nossos Trabalhos
         </h2>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {works.map((work) => (
-            <div
+        {/* a primeira peça ocupa a largura (celular) ou duas linhas (computador) */}
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-3 md:gap-4">
+          {works.map((work, i) => (
+            <li
               key={work.src}
-              className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-placeholder-bg shadow-sm"
+              className={
+                i === 0
+                  ? "relative col-span-2 aspect-[4/5] overflow-hidden bg-paper-2 md:col-span-1 md:row-span-2 md:aspect-auto"
+                  : "relative aspect-[3/4] overflow-hidden bg-paper-2"
+              }
             >
               <Image
                 src={work.src}
                 alt={work.alt}
                 fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-300 hover:scale-105"
+                sizes={
+                  i === 0
+                    ? "(min-width: 768px) 33vw, 100vw"
+                    : "(min-width: 768px) 33vw, 50vw"
+                }
+                className="object-cover"
               />
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
