@@ -1,28 +1,34 @@
-import { Scissors, Printer, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowRight, Scissors, Printer, ShieldCheck, Wrench } from "lucide-react";
+import { quoteLink } from "@/lib/business";
 import type { ReactNode } from "react";
 
-const services: { icon: ReactNode; title: string; description: string }[] = [
+// `ask` é o que vai escrito na mensagem do WhatsApp
+const services: { icon: ReactNode; title: string; description: string; ask: string }[] = [
   {
     icon: <Scissors size={28} strokeWidth={1.6} />,
     title: "Confecção sob Medida",
+    ask: "roupa sob medida",
     description:
       "Peças exclusivas feitas especialmente para você, com tecidos de qualidade e acabamento impecável.",
   },
   {
     icon: <Printer size={28} strokeWidth={1.6} />,
     title: "Serigrafia",
+    ask: "serigrafia",
     description:
       "Estampas personalizadas para camisetas, uniformes e brindes com cores vibrantes e durabilidade.",
   },
   {
     icon: <ShieldCheck size={28} strokeWidth={1.6} />,
     title: "Uniformes",
+    ask: "uniformes",
     description:
       "Uniformes profissionais para empresas, escolas e eventos, com personalização completa.",
   },
   {
     icon: <Wrench size={28} strokeWidth={1.6} />,
     title: "Consertos e Ajustes",
+    ask: "conserto ou ajuste",
     description:
       "Ajustes e reparos em roupas com precisão e cuidado para deixar tudo no tamanho ideal.",
   },
@@ -49,6 +55,15 @@ export default function Services() {
               <p className="mt-3 text-[0.95rem] leading-relaxed text-on-field-2">
                 {service.description}
               </p>
+              <a
+                href={quoteLink(service.ask)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-gold underline-offset-4 hover:underline"
+              >
+                Pedir orçamento
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
             </li>
           ))}
         </ul>

@@ -1,72 +1,65 @@
-import { Star } from "lucide-react";
+import { ExternalLink, Star } from "lucide-react";
+import { business } from "@/lib/business";
 
-// PLACEHOLDER: nomes e textos fictícios, só para o layout não ficar vazio.
-// Substituir pelas avaliações reais do Google antes de publicar o site.
-const testimonials = [
-  {
-    name: "Ana Paula Ribeiro",
-    role: "Vestido sob medida",
-    text: "Excelente qualidade e atendimento! As peças ficaram perfeitas, sob medida e com acabamento impecável.",
-  },
-  {
-    name: "Marcos Bentes",
-    role: "Uniformes para empresa",
-    text: "A serigrafia ficou incrível! Cores vibrantes e duráveis. Recomendo para uniformes e camisetas personalizadas.",
-  },
-  {
-    name: "Rosângela Farias",
-    role: "Ajustes e consertos",
-    text: "Serviço rápido e profissional. Fiz ajustes em várias roupas e todas ficaram como novas. Super indico!",
-  },
-];
+/**
+ * Avaliações reais do perfil no Google, copiadas com o primeiro nome e a inicial.
+ * Vazio: a seção mostra só a nota e o link para o Google (nada de depoimento inventado).
+ */
+const reviews: { name: string; service?: string; text: string }[] = [];
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .filter((part) => part.length > 2)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("");
-}
+const Stars = ({ size = 16 }: { size?: number }) => (
+  <div className="flex gap-1 text-gold" role="img" aria-label="5 de 5 estrelas">
+    {Array.from({ length: 5 }).map((_, j) => (
+      <Star key={j} size={size} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+    ))}
+  </div>
+);
 
 export default function Testimonials() {
   return (
     <section className="bg-paper-2 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <h2 className="max-w-2xl text-3xl font-semibold text-ink sm:text-4xl md:text-5xl">
-          O que Dizem Nossos Clientes
+          O que dizem nossos clientes
         </h2>
 
-        <ul className="mt-10 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-8">
-          {testimonials.map((t) => (
-            <li key={t.name}>
-              <figure className="flex h-full flex-col border-t-2 border-ink pt-6">
-                <div className="flex gap-1 text-gold" role="img" aria-label="5 de 5 estrelas">
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <Star key={j} size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-                  ))}
-                </div>
+        <div className="mt-10 flex flex-col gap-6 border-t-2 border-ink pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-14">
+          <div className="flex items-center gap-5">
+            <span className="text-6xl leading-none font-semibold text-ink">5,0</span>
+            <div>
+              <Stars size={22} />
+              <p className="mt-2 text-ink-2">Nota dos clientes no Google</p>
+            </div>
+          </div>
+          <a
+            href={business.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-ink px-6 font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+          >
+            Ver avaliações no Google
+            <ExternalLink size={18} aria-hidden="true" />
+          </a>
+        </div>
 
-                <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-ink-2">
-                  <p>&ldquo;{t.text}&rdquo;</p>
-                </blockquote>
-
-                <figcaption className="mt-6 flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center bg-field text-sm font-semibold text-on-field-2"
-                  >
-                    {initials(t.name)}
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-ink">{t.name}</span>
-                    <span className="text-sm text-muted">{t.role}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        {reviews.length > 0 && (
+          <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+            {reviews.map((r) => (
+              <li key={r.name}>
+                <figure className="flex h-full flex-col border-t border-rule pt-6">
+                  <Stars />
+                  <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-ink-2">
+                    <p>&ldquo;{r.text}&rdquo;</p>
+                  </blockquote>
+                  <figcaption className="mt-5">
+                    <span className="block font-semibold text-ink">{r.name}</span>
+                    {r.service && <span className="text-sm text-muted">{r.service}</span>}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

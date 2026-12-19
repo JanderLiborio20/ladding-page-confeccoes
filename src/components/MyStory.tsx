@@ -1,4 +1,6 @@
-import { business, streetViewEmbedUrl } from "@/lib/business";
+import Image from "next/image";
+import { MapPin } from "lucide-react";
+import { business } from "@/lib/business";
 
 const milestones = [
   {
@@ -51,21 +53,21 @@ export default function MyStory() {
         </div>
 
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-          {/* Fachada via Street View — imagem servida pelo Google, com o crédito dele.
-              Trocar por uma foto da Vitória no ateliê quando houver uma. */}
+          {/* O Street View embutido mostrava a rua do lado; até chegar uma foto da fachada
+              (ou da Vitória no ateliê), o quadro leva às fotos reais do perfil no Google. */}
           <figure className="lg:sticky lg:top-24 lg:self-start">
-            <div className="h-72 overflow-hidden border border-edge bg-paper sm:h-80">
-              <iframe
-                src={streetViewEmbedUrl}
-                title={`Fachada da ${business.name} na ${business.address.street}`}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+            <a
+              href={business.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="campo group flex h-72 flex-col items-center justify-center gap-5 border border-edge px-6 text-center sm:h-80"
+            >
+              <Image src="/images/logo.png" alt="" width={96} height={96} className="ring-1 ring-on-field-rule/60" />
+              <span className="inline-flex min-h-11 items-center gap-2 font-semibold text-gold group-hover:underline">
+                <MapPin size={20} aria-hidden="true" />
+                Ver a fachada e as fotos no Google Maps
+              </span>
+            </a>
             <figcaption className="mt-3 border-l-2 border-gold pl-3 text-sm text-muted">
               Nosso ateliê na {business.address.street}, {business.address.district}
             </figcaption>
