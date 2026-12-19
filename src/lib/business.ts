@@ -49,27 +49,21 @@ export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:3000";
 
+/** Link do WhatsApp com a mensagem já escrita. */
+export const waLink = (message: string) =>
+  `https://wa.me/${business.phone.whatsapp}?text=${encodeURIComponent(message)}`;
+
 /** Mensagem pré-preenchida ao abrir a conversa no WhatsApp. */
-export const whatsappUrl = `https://wa.me/${business.phone.whatsapp}?text=${encodeURIComponent(
-  "Olá! Vim pelo site e gostaria de solicitar um orçamento."
-)}`;
+export const whatsappUrl = waLink("Olá! Vim pelo site e gostaria de solicitar um orçamento.");
+
+/** Pedido de orçamento de um serviço: a conversa já chega com o contexto. */
+export const quoteLink = (service: string) =>
+  waLink(`Olá! Vim pelo site e quero orçamento de *${service}*.\nQuantidade: \nPara quando: `);
 
 /** Embed do Google Maps — não exige chave de API. */
 export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
   `${business.name}, ${business.address.full}`
 )}&z=17&hl=pt-BR&output=embed`;
-
-/**
- * Street View da fachada, servido pelo próprio Google (nada é copiado).
- * O segundo número de `cbp` é o ângulo da câmera em graus: 0 = norte,
- * 90 = leste, 180 = sul, 270 = oeste. Ajustar se a fachada ficar fora de quadro.
- */
-const STREET_VIEW_HEADING = 0;
-
-export const streetViewEmbedUrl =
-  `https://maps.google.com/maps?q=&layer=c` +
-  `&cbll=${business.coords.lat},${business.coords.lng}` +
-  `&cbp=11,${STREET_VIEW_HEADING},0,0,0&hl=pt-BR&output=svembed`;
 
 /**
  * Dados estruturados para o Google entender que isto é uma loja física
@@ -88,7 +82,7 @@ export const localBusinessJsonLd = {
   address: {
     "@type": "PostalAddress",
     streetAddress: business.address.street,
-    addressLocality: `${business.address.district}, ${business.address.city}`,
+    addressLocality: business.address.city,
     addressRegion: business.address.state,
     postalCode: business.address.zip,
     addressCountry: "BR",

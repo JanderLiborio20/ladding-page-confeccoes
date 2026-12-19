@@ -13,25 +13,28 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Vitória Confecções & Serigrafia — A Moda na Sua Medida",
+  title: "Vitória Confecções & Serigrafia | Roupas sob medida, uniformes e serigrafia em Manaus",
   description:
-    "Confecção sob medida, serigrafia e uniformes em alta qualidade. Qualidade e tradição em cada peça. Solicite seu orçamento!",
+    "Confecção sob medida, uniformes para empresas e escolas, serigrafia e ajustes na Compensa, Manaus. Peça seu orçamento pelo WhatsApp.",
   keywords: [
-    "confecção sob medida",
-    "serigrafia",
-    "uniformes",
-    "costura",
+    "confecção sob medida Manaus",
+    "serigrafia Manaus",
+    "uniformes Manaus",
+    "costureira Compensa",
     "Vitória Confecções",
     "consertos e ajustes",
   ],
+  alternates: { canonical: "/" },
+  // a imagem de compartilhamento vem de app/opengraph-image.jpg (1200×630, leve para o WhatsApp)
   openGraph: {
-    title: "Vitória Confecções & Serigrafia — A Moda na Sua Medida",
-    description:
-      "Confecção sob medida, serigrafia e uniformes. Qualidade e tradição em cada peça.",
-    images: [{ url: "/images/logo.png", width: 512, height: 512, alt: "Vitória Confecções & Serigrafia" }],
+    title: "Vitória Confecções & Serigrafia — Manaus",
+    description: "Roupas sob medida, uniformes e serigrafia. Peça seu orçamento pelo WhatsApp.",
+    url: "/",
+    siteName: "Vitória Confecções & Serigrafia",
     type: "website",
     locale: "pt_BR",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
