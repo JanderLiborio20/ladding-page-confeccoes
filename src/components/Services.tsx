@@ -3,25 +3,25 @@ import type { ReactNode } from "react";
 
 const services: { icon: ReactNode; title: string; description: string }[] = [
   {
-    icon: <Scissors size={40} />,
+    icon: <Scissors size={28} strokeWidth={1.6} />,
     title: "Confecção sob Medida",
     description:
       "Peças exclusivas feitas especialmente para você, com tecidos de qualidade e acabamento impecável.",
   },
   {
-    icon: <Printer size={40} />,
+    icon: <Printer size={28} strokeWidth={1.6} />,
     title: "Serigrafia",
     description:
       "Estampas personalizadas para camisetas, uniformes e brindes com cores vibrantes e durabilidade.",
   },
   {
-    icon: <ShieldCheck size={40} />,
+    icon: <ShieldCheck size={28} strokeWidth={1.6} />,
     title: "Uniformes",
     description:
       "Uniformes profissionais para empresas, escolas e eventos, com personalização completa.",
   },
   {
-    icon: <Wrench size={40} />,
+    icon: <Wrench size={28} strokeWidth={1.6} />,
     title: "Consertos e Ajustes",
     description:
       "Ajustes e reparos em roupas com precisão e cuidado para deixar tudo no tamanho ideal.",
@@ -30,28 +30,28 @@ const services: { icon: ReactNode; title: string; description: string }[] = [
 
 export default function Services() {
   return (
-    <section id="servicos" className="bg-brand-red py-20">
-      <div className="mx-auto max-w-7xl px-6">
-        <h2 className="mb-12 text-center text-3xl font-bold text-brand-gold sm:text-4xl">
+    <section id="servicos" className="campo filete-cima filete-baixo scroll-mt-16 py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <h2 className="text-3xl font-semibold text-on-field sm:text-4xl md:text-5xl">
           Nossos Serviços
         </h2>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid border-t border-on-field-rule sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
           {services.map((service) => (
-            <div
+            <li
               key={service.title}
-              className="rounded-2xl border border-brand-red-dark bg-brand-red-dark/30 p-8 text-center transition-transform hover:-translate-y-1"
+              className="border-b border-on-field-rule/50 py-7 sm:px-6 sm:odd:pl-0 sm:even:border-l lg:border-b-0 lg:border-l lg:py-9 lg:first:border-l-0 lg:first:pl-0 lg:even:pl-6 lg:last:pr-0"
             >
-              <div className="mb-4 inline-flex text-brand-gold">{service.icon}</div>
-              <h3 className="mb-3 text-xl font-semibold text-brand-white">
-                {service.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-brand-white/80">
+              <div className="flex items-center gap-4 sm:block">
+                <div className="flex text-gold sm:mb-5">{service.icon}</div>
+                <h3 className="text-xl font-semibold text-on-field">{service.title}</h3>
+              </div>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-on-field-2">
                 {service.description}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

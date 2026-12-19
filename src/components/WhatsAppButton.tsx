@@ -8,7 +8,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+      className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-14 w-14 items-center justify-center border-2 border-gold bg-whats text-white shadow-[0_6px_20px_-6px_oklch(21%_0.03_25/0.5)] transition-colors hover:bg-[oklch(38%_0.1_152)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-2 md:right-6 md:bottom-6"
     >
       {/* glifo oficial do WhatsApp; lucide-react v1 não traz ícones de marca */}
       <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

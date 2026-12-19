@@ -1,23 +1,125 @@
 @import "tailwindcss";
 
+/*
+ * Identidade compartilhada com o Arremate: vermelho profundo com pesponto
+ * dourado, filetes dourados sob as faixas vermelhas, papel creme, Poppins,
+ * cantos retos.
+ */
 @theme inline {
-  --color-brand-red: #7A1518;
-  --color-brand-red-dark: #5C1012;
-  --color-brand-gold: #C9A84C;
-  --color-brand-gold-light: #D4B96A;
-  --color-brand-dark: #1A1A1A;
-  --color-brand-white: #FFFFFF;
-  --color-placeholder-bg: #F3F4F6;
-  --color-placeholder-border: #9CA3AF;
-  --font-sans: var(--font-geist-sans);
+  /* faixa vermelha */
+  --color-field: oklch(38% 0.15 24);
+  --color-field-deep: oklch(29% 0.11 22);
+  --color-on-field: oklch(97% 0.014 85);
+  --color-on-field-2: oklch(86% 0.07 80);
+  --color-on-field-rule: oklch(76% 0.125 82);
+
+  /* vermelho de ação sobre papel */
+  --color-accent: oklch(42% 0.155 25);
+  --color-accent-2: oklch(49% 0.17 26);
+
+  /* dourado: filetes e marcas; gold-ink quando vira texto sobre papel */
+  --color-gold: oklch(76% 0.125 82);
+  --color-gold-2: oklch(82% 0.11 85);
+  --color-gold-ink: oklch(45% 0.095 78);
+
+  /* papel */
+  --color-paper: oklch(95.5% 0.014 85);
+  --color-paper-2: oklch(92% 0.022 84);
+  --color-surface: oklch(97.6% 0.01 85);
+  --color-ink: oklch(21% 0.012 60);
+  --color-ink-2: oklch(31% 0.012 60);
+  --color-muted: oklch(46% 0.014 62);
+  --color-rule: oklch(83% 0.022 84);
+  --color-edge: oklch(62% 0.02 70);
+
+  --color-whats: oklch(43% 0.1 152);
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
-* {
-  scroll-behavior: smooth;
+:root {
+  color-scheme: light;
+  /* a estampa: pesponto em losango com um ponto-cruz no meio (igual ao Arremate) */
+  --pattern-field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d9a949' stroke-opacity='0.32' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M28 2L54 28L28 54L2 28Z' stroke-dasharray='3 3'/%3E%3Cpath d='M24 24l8 8M32 24l-8 8'/%3E%3Cpath d='M0 0l4 4M56 0l-4 4M0 56l4-4M56 56l-4-4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  color: var(--color-brand-dark);
-  background: var(--color-brand-white);
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: 2px;
+}
+
+/* faixa vermelha com a estampa de pesponto */
+.campo {
+  background: var(--color-field) var(--pattern-field) 0 0 / 56px 56px;
+  color: var(--color-on-field);
+}
+.campo :focus-visible {
+  outline-color: var(--color-on-field);
+}
+
+/* filete dourado sob (ou sobre) uma faixa vermelha */
+.filete-baixo {
+  border-bottom: 4px solid var(--color-gold);
+}
+.filete-cima {
+  border-top: 4px solid var(--color-gold);
+}
+
+/* costura: linha tracejada dourada, como o pesponto da estampa */
+.costura {
+  background-image: linear-gradient(var(--color-gold) 50%, transparent 50%);
+  background-size: 2px 10px;
+  background-repeat: repeat-y;
+}
+
+/* entrada única da página, só no topo */
+@media (prefers-reduced-motion: no-preference) {
+  .entra {
+    animation: entra 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .entra-2 {
+    animation-delay: 120ms;
+  }
+  .entra-3 {
+    animation-delay: 240ms;
+  }
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
